@@ -118,6 +118,10 @@ PYTHONDONTWRITEBYTECODE=1 python figures/reproduce.py \
 
 The redraws preserve the study's table-value assertions. They do not recompute confidence intervals from the complete per-question collection. The companion [datasets](docs/RESOURCES.md) publish source-specific licensed subsets and existing text-free results. Complete source rights and end-to-end reconstruction remain open; these subsets are not the full frozen corpus.
 
+## Follow-up JevBench comparison
+
+[The Value of Thinking, Table 2](https://arxiv.org/html/2611.16961v1#S3.T2) includes LEV-2.6B at depth 4 in its comparison on 231 public JevBench v1 items. The table lists 76.2% accuracy and 0.200 s median wall-clock time per item for that row. Use the paper’s protocol and the [LEV reproduction guide](docs/REPRODUCING.md) to check the benchmark version, depth, and timing setup before comparing results.
+
 ## Scope and limitations
 
 - **Adaptive routing is offline.** The saved all-depth logits support analysis of early exits. Online hidden-state continuation and adaptive serving are not implemented. The paper's stopper is cross-fitted per workload, rather than supplied as a universal checkpoint threshold.
