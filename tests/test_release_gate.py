@@ -198,6 +198,15 @@ def test_nested_private_metadata_all_formats(kind,key):
     with pytest.raises(V.GateError):V.check_content('sample.'+kind,kind,raw.encode())
 
 
+def test_citation_uses_yaml_checks_only_at_repository_root():
+    citation = (SOURCE / 'CITATION.cff').read_bytes()
+    V.check_content('CITATION.cff', 'yaml', citation)
+    with pytest.raises(V.GateError, match='unsupported or mismatched file type'):
+        V.check_content('docs/CITATION.cff', 'yaml', citation)
+    with pytest.raises(V.GateError, match='private-provenance'):
+        V.check_content('CITATION.cff', 'yaml', b'authors:\n  - username: example\n')
+
+
 def test_scanner_reads_validated_snapshot(artifact,monkeypatch):
     expected=(artifact/'README.md').read_bytes()
     def scan(root,*args):

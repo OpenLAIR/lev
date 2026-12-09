@@ -109,6 +109,7 @@ def check_content(relative, kind, raw):
     expected = {'.py':'python', '.md':'markdown', '.json':'json', '.toml':'toml', '.sh':'shell',
                 '.yaml':'yaml', '.yml':'yaml', '.svg':'svg', '.txt':'text'}
     if relative in {'LICENSE', 'NOTICE', '.gitignore', 'MANIFEST.sha256'}: expected_kind = 'text'
+    elif relative == 'CITATION.cff': expected_kind = 'yaml'
     else: expected_kind = expected.get(suffix)
     if kind not in KINDS or expected_kind != kind: fail(f'{relative}: unsupported or mismatched file type')
     if kind == 'python':
@@ -149,10 +150,10 @@ def check_content(relative, kind, raw):
     elif kind == 'yaml':
         try:
             import yaml
-        except ImportError: fail('PyYAML is required to validate workflow files')
+        except ImportError: fail('PyYAML is required to validate YAML files')
         try: value = yaml.safe_load(text)
         except yaml.YAMLError: fail(f'{relative}: invalid YAML')
-        if not isinstance(value, dict): fail(f'{relative}: workflow must be a mapping')
+        if not isinstance(value, dict): fail(f'{relative}: YAML document must be a mapping')
         check_metadata(value)
     elif kind == 'svg':
         if re.search(r'<!DOCTYPE|<!ENTITY', text, re.I): fail(f'{relative}: SVG declarations are forbidden')
