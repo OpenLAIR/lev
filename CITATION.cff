@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this repository or paper in your research, please cite it as below."
+title: "LEV: Thinking Fast and Deep with Looped Decision Models"
+type: software
+authors:
+  - given-names: "Dingjie"
+    family-names: "Song"
+  - given-names: "Zhiling"
+    family-names: "Yan"
+  - given-names: "Yuxuan"
+    family-names: "Zhang"
+  - given-names: "Lichao"
+    family-names: "Sun"
+license: Apache-2.0
+repository-code: "https://github.com/OpenLAIR/lev"
+url: "https://openlair.github.io/lev/"
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2610.20951"
+    description: "arXiv preprint"
+preferred-citation:
+  type: article
+  title: "LEV: Thinking Fast and Deep with Looped Decision Models"
+  authors:
+    - given-names: "Dingjie"
+      family-names: "Song"
+    - given-names: "Zhiling"
+      family-names: "Yan"
+    - given-names: "Yuxuan"
+      family-names: "Zhang"
+    - given-names: "Lichao"
+      family-names: "Sun"
+  year: 2026
+  date-released: "2026-10-14"
+  url: "https://arxiv.org/abs/2610.20951"
+  identifiers:
+    - type: url
+      value: "https://arxiv.org/abs/2610.20951"
+      description: "arXiv preprint"
