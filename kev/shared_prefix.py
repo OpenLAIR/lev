@@ -47,6 +47,20 @@ class Prefix:
     def has_previous_state(self, layer_idx=None, state_idx=0):
         return self.conv is not None
 
+    # Newer Transformers versions query the cache directly instead of reading cache.layers.
+    def get_conv_state(self, layer_idx, state_idx=0):
+        return self.conv
+
+    def get_recurrent_state(self, layer_idx, state_idx=0):
+        return self.recurrent_states.get(state_idx)
+
+    def is_recording_past(self, layer_idx):
+        return self.record_past
+
+    def get_recurrent_states_to_keep(self, layer_idx=None):
+        # Branches only need the final prefix state, never intermediate rollback states.
+        return 0
+
     def update_conv_state(self, conv_input, layer_idx, conv_kernel_size, **kwargs):
         if self.conv is not None: return torch.cat([self.conv, conv_input], -1)   # the branch sees the state's last inputs
         self.conv = F.pad(conv_input, (max(0, conv_kernel_size - conv_input.shape[-1]), 0))[..., -conv_kernel_size:]

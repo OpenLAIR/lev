@@ -132,6 +132,25 @@ def test_paths_agree_with_trained_gates(tiny_base, gate):
     assert not close(rows, logits(plain, tok, "rows"))
 
 
+def test_single_token_branches_preserve_prefix_gradients(tiny_base):
+    """Single-token branches must read the prefix without mutating it in a decode kernel."""
+    from kev.shared_prefix import branch_hidden
+
+    tok, model = make(tiny_base)
+    embeddings = model.lm.embed_tokens.weight.requires_grad_(True)
+    state = tok.convert_tokens_to_ids(["the", "customer", "is"])
+    tokens = tok.convert_tokens_to_ids(["angry", "charged"])
+    branches = [{"ids": [token], "pos": [3]} for token in tokens]
+    shared = branch_hidden(model.lm, [(state, [0, 1, 2], branches)], model.pad_id, model.device)[0]
+    rows = model._rows_hidden([(state + [token], [0, 1, 2, 3]) for token in tokens])
+    actual = torch.cat(shared)
+    expected = torch.stack([row[-1] for row in rows])
+    torch.testing.assert_close(actual, expected, atol=1e-5, rtol=1e-5)
+    shared_grad = torch.autograd.grad(actual.sum(), embeddings)[0]
+    rows_grad = torch.autograd.grad(expected.sum(), embeddings)[0]
+    torch.testing.assert_close(shared_grad[state], rows_grad[state], atol=1e-5, rtol=1e-5)
+
+
 def test_lora_applied_once_and_shared(tiny_base):
     """peft finds each shared layer once: the adapter has the unlooped model's tensors, and gradients reach it from every pass."""
     from peft import get_peft_model_state_dict
